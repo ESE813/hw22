@@ -10,15 +10,15 @@
 
         {% if product.image %}
 
-            <img src="{{ product.image.url }}"
-                 class="img-fluid rounded shadow"
-                 alt="{{ product.name }}">
+        <img src="{{ product.image.url }}"
+             class="img-fluid rounded shadow"
+             alt="{{ product.name }}">
 
         {% else %}
 
-            <div class="bg-light p-5 text-center">
-                Изображение отсутствует
-            </div>
+        <div class="bg-light p-5 text-center">
+            Изображение отсутствует
+        </div>
 
         {% endif %}
 
@@ -42,22 +42,42 @@
 
         {% if product.available %}
 
-            <span class="badge bg-success">
+        <span class="badge bg-success">
                 В наличии
             </span>
 
-            <div class="mt-4">
-                <button class="btn btn-success btn-lg">
-                    Добавить в корзину
-                </button>
-            </div>
+        <div class="mt-4">
+            <button class="btn btn-success btn-lg">
+                Добавить в корзину
+            </button>
+        </div>
 
         {% else %}
 
-            <span class="badge bg-danger">
+        <span class="badge bg-danger">
                 Нет в наличии
             </span>
 
+        {% endif %}
+
+        {% if perms.catalog.can_unpublish_product and product.is_published %}
+        <form method="post"
+              action="{% url 'catalog:product_unpublish' product.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-warning">
+                Отменить публикацию
+            </button>
+        </form>
+        {% endif %}
+
+        {% if perms.catalog.delete_product %}
+        <form method="post"
+              action="{% url 'catalog:product_delete' product.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                Удалить продукт
+            </button>
+        </form>
         {% endif %}
 
         <div class="mt-4">
